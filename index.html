@@ -1,0 +1,512 @@
+<!doctype html>
+<!-- 2026-12-14 구조팩 반영 -->
+<!-- 분자량(MW)·출판 년월(pub_ym) 일괄 기입 2026-12-15 -->
+<!-- MR-TADF 스펙 스크랩북 (RGB) · 공개논문 파일럿 DB · 2026-12-03 -->
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>MR-TADF 스펙 스크랩북</title>
+<style>
+:root{
+  --sans:'Pretendard',-apple-system,BlinkMacSystemFont,system-ui,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --bg:#fafaf7; --surface:#ffffff; --surface-2:#f4f4ef;
+  --ink:#17181a; --ink-2:#55585c; --ink-3:#8b8f93;
+  --line:#e5e5df; --line-2:#efefe9;
+  --accent:#1b7a54; --accent-soft:#e5f3ea; --accent-line:#bfe0ce;
+  --star:#d99b1f; --shadow:0 1px 2px rgba(23,24,26,.05);
+  --blue:#2a62b5; --blue-soft:#eaf1fc; --blue-line:#c6d8f3;
+  --red:#b23c31;  --red-soft:#fceeec;  --red-line:#f0cfca;
+  --sens:#6b5cc4; --sens-soft:#f2effc; --sens-line:#d9d1f5;
+  --tan:#8a5a12; --tan-soft:#fdf2da; --tan-line:#eed7a6;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0e100f; --surface:#161918; --surface-2:#1d2120;
+    --ink:#eceeeb; --ink-2:#a8adaa; --ink-3:#757a77;
+    --line:#272b29; --line-2:#1f2322;
+    --accent:#66d6a4; --accent-soft:#15312a; --accent-line:#28503f;
+    --star:#f0c25a; --shadow:0 1px 2px rgba(0,0,0,.3);
+    --blue:#8fb8ff; --blue-soft:#16233a; --blue-line:#2b4066;
+    --red:#ff9c8f;  --red-soft:#351b18;  --red-line:#5a2f29;
+    --sens:#b7a8ff; --sens-soft:#241f3a; --sens-line:#3d3560;
+    --tan:#f0c069; --tan-soft:#33270f; --tan-line:#5c4720;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0e100f; --surface:#161918; --surface-2:#1d2120;
+  --ink:#eceeeb; --ink-2:#a8adaa; --ink-3:#757a77;
+  --line:#272b29; --line-2:#1f2322;
+  --accent:#66d6a4; --accent-soft:#15312a; --accent-line:#28503f;
+  --star:#f0c25a; --shadow:0 1px 2px rgba(0,0,0,.3);
+  --blue:#8fb8ff; --blue-soft:#16233a; --blue-line:#2b4066;
+  --red:#ff9c8f;  --red-soft:#351b18;  --red-line:#5a2f29;
+  --sens:#b7a8ff; --sens-soft:#241f3a; --sens-line:#3d3560;
+  --tan:#f0c069; --tan-soft:#33270f; --tan-line:#5c4720;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:var(--sans);font-size:14px;line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+}
+[hidden]{display:none !important}
+a{color:var(--accent)}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+.wrap{max-width:1060px;margin:0 auto;padding:0 14px calc(30px + env(safe-area-inset-bottom))}
+
+/* 색역별 색 */
+[data-band="Blue"]{--band:var(--blue);--band-soft:var(--blue-soft);--band-line:var(--blue-line)}
+[data-band="Green"]{--band:var(--accent);--band-soft:var(--accent-soft);--band-line:var(--accent-line)}
+[data-band="Red"]{--band:var(--red);--band-soft:var(--red-soft);--band-line:var(--red-line)}
+
+/* ── header ─────────────────────────────── */
+.hero{padding:16px 0 12px}
+.hero-row{display:flex;align-items:flex-start;gap:12px}
+.hero-txt{flex:1;min-width:0}
+.eyebrow{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;color:var(--ink-3);text-transform:uppercase}
+h1{margin:5px 0 3px;font-size:23px;line-height:1.2;letter-spacing:-.025em;font-weight:700}
+.hero .sub{margin:0;color:var(--ink-2);font-size:12.5px}
+.iconbtn{
+  flex:0 0 auto;width:34px;height:34px;border-radius:9px;border:1px solid var(--line);
+  background:var(--surface);color:var(--ink-2);font-size:15px;line-height:1;cursor:pointer;
+}
+.iconbtn:active{background:var(--surface-2)}
+
+.stats{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;
+  margin-top:12px;background:var(--line);border:1px solid var(--line);
+  border-radius:12px;overflow:hidden;
+}
+.stat{background:var(--surface);padding:8px 10px;min-width:0}
+.stat .k{font-family:var(--mono);font-size:9px;letter-spacing:.07em;color:var(--ink-3);text-transform:uppercase;display:block}
+.stat .v{font-family:var(--mono);font-size:15px;font-weight:600;letter-spacing:-.02em;white-space:nowrap}
+.stat .v small{font-size:9.5px;font-weight:400;color:var(--ink-3);margin-left:2px;letter-spacing:0}
+.stat .s{display:block;font-size:10.5px;color:var(--ink-3);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stat.span{grid-column:1/-1}
+.stat.lt{display:none}
+.bandcount{display:flex;align-items:baseline;gap:9px;font-family:var(--mono);font-size:16px;font-weight:600}
+.bandcount span{display:inline-flex;align-items:center;gap:4px}
+.bandcount i{width:7px;height:7px;border-radius:50%;background:var(--band);display:inline-block}
+.bandcount b{font-size:9px;font-weight:400;color:var(--ink-3);letter-spacing:.04em}
+
+/* ── sticky filter bar ──────────────────── */
+.bar{
+  position:sticky;top:0;z-index:30;background:var(--bg);
+  border-bottom:1px solid var(--line);padding:8px 0 9px;
+}
+.bar-row{display:flex;gap:7px;align-items:center}
+.searchwrap{position:relative;flex:1;min-width:0}
+.searchwrap svg{position:absolute;left:10px;top:50%;transform:translateY(-50%);width:14px;height:14px;stroke:var(--ink-3);fill:none;stroke-width:1.8}
+#q{
+  width:100%;padding:9px 11px 9px 30px;border-radius:9px;
+  border:1px solid var(--line);background:var(--surface);color:var(--ink);
+  font-size:13px;font-family:var(--sans);height:36px;
+}
+#q::placeholder{color:var(--ink-3)}
+.sortwrap{display:flex;align-items:center;gap:4px;flex:0 0 auto}
+.sortwrap span{font-family:var(--mono);font-size:9px;letter-spacing:.06em;color:var(--ink-3);text-transform:uppercase}
+#sort{
+  border:1px solid var(--line);background:var(--surface);color:var(--ink-2);
+  border-radius:8px;padding:7px 4px;font-family:var(--mono);font-size:11px;height:36px;max-width:112px;
+}
+.dirbtn{
+  width:34px;height:36px;flex:0 0 auto;border:1px solid var(--line);background:var(--surface);
+  color:var(--ink);border-radius:8px;font-size:12px;line-height:1;cursor:pointer;
+}
+.dirbtn:active{background:var(--surface-2)}
+
+.bands{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin-top:7px}
+.band{
+  display:flex;align-items:center;justify-content:center;gap:5px;min-width:0;
+  height:32px;border-radius:9px;border:1px solid var(--line);background:var(--surface);
+  font-family:var(--mono);font-size:11px;color:var(--ink-2);cursor:pointer;
+  white-space:nowrap;overflow:hidden;padding:0 4px;
+  transition:background .12s,border-color .12s,color .12s;
+}
+.band i{width:7px;height:7px;border-radius:50%;background:var(--ink-3);flex:0 0 auto}
+.band[data-band="Blue"] i{background:var(--blue)}
+.band[data-band="Green"] i{background:var(--accent)}
+.band[data-band="Red"] i{background:var(--red)}
+.band b{font-weight:400;font-size:9.5px;color:var(--ink-3);letter-spacing:0}
+.band[aria-pressed="true"]{background:var(--band,var(--ink));border-color:var(--band,var(--ink));color:#fff}
+.band[aria-pressed="true"] b{color:rgba(255,255,255,.75)}
+.band[aria-pressed="true"] i{background:#fff}
+.band[data-band="all"][aria-pressed="true"]{color:var(--bg)}
+.band[data-band="all"][aria-pressed="true"] b{color:var(--bg);opacity:.6}
+.band[data-band="all"][aria-pressed="true"] i{background:var(--bg);opacity:.6}
+
+.chips{display:flex;gap:6px;margin-top:0;overflow-x:auto;scrollbar-width:none;padding-bottom:1px}
+.chips::-webkit-scrollbar{display:none}
+.chip{
+  flex:0 0 auto;border:1px solid var(--line);background:var(--surface);color:var(--ink-2);
+  border-radius:999px;padding:5px 10px;min-height:28px;font-family:var(--mono);font-size:10.5px;cursor:pointer;
+  transition:background .12s,border-color .12s,color .12s;
+}
+.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+
+.listhead{padding:10px 2px 8px}
+.listhead .lrow{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#count{font-family:var(--mono);font-size:10.5px;color:var(--ink-3);letter-spacing:.02em;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.legendline{display:block;font-size:10.5px;color:var(--ink-3);text-align:right;margin-top:5px}
+
+/* ── molecule card ──────────────────────── */
+.mol{
+  background:var(--surface);border:1px solid var(--line);border-radius:14px;
+  padding:13px 14px 12px;margin-bottom:10px;box-shadow:var(--shadow);
+  transition:border-color .15s;
+}
+.mol.open{border-color:var(--accent-line)}
+.c-head{display:flex;align-items:flex-start;gap:6px}
+.c-title{flex:1;min-width:0}
+.nameline{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.nameline h2{margin:0;font-family:var(--mono);font-size:16px;font-weight:700;letter-spacing:-.015em}
+.badge{
+  font-family:var(--mono);font-size:9.5px;line-height:1.5;padding:1px 6px;border-radius:999px;
+  border:1px solid var(--accent-line);background:var(--accent-soft);color:var(--accent);white-space:nowrap;
+}
+.badge.tandem{border-color:var(--tan-line);background:var(--tan-soft);color:var(--tan);font-weight:600}
+.bandpill{
+  display:inline-flex;align-items:center;gap:4px;
+  font-family:var(--mono);font-size:9.5px;line-height:1.5;padding:1px 7px;border-radius:999px;
+  border:1px solid var(--band-line);background:var(--band-soft);color:var(--band);white-space:nowrap;
+}
+.bandpill i{width:6px;height:6px;border-radius:50%;background:var(--band)}
+.skel{margin:4px 0 0;font-size:12px;color:var(--ink-2);line-height:1.42}
+.skel .sub2{color:var(--ink-3)}
+.role{margin:2px 0 0;font-size:11px;color:var(--ink-3)}
+/* 분자량 / 출판년월 */
+.mwline{margin:5px 0 0;font-family:var(--mono);font-size:11.5px;color:var(--ink-2);letter-spacing:-.01em}
+.mwline b{margin-right:5px;font-size:9px;font-weight:600;letter-spacing:.07em;color:var(--ink-3)}
+.mwline span{margin-left:3px;font-size:9.5px;color:var(--ink-3)}
+.mwq{margin-left:1px;color:var(--tan);cursor:help}
+.pubym{
+  font-family:var(--mono);font-size:10px;letter-spacing:.01em;color:var(--ink-2);
+  background:var(--surface-2);border:1px solid var(--line-2);border-radius:4px;
+  padding:0 5px;white-space:nowrap;
+}
+.prov{margin-left:6px;font-family:var(--mono);font-size:8.5px;color:var(--ink-3);letter-spacing:.02em}
+.star{
+  flex:0 0 auto;width:32px;height:32px;border:0;background:transparent;color:var(--ink-3);opacity:.55;
+  font-size:19px;line-height:32px;padding:0;cursor:pointer;transition:color .12s,opacity .12s,transform .12s;
+}
+.star.on{color:var(--star);opacity:1}
+.star:active{transform:scale(.9)}
+
+/* ── 2D 구조 그림 ─────────────────────────── */
+.struct{
+  display:block;width:100%;margin:10px 0 0;padding:9px 10px 7px;background:#fff;
+  border:1px solid var(--line);border-radius:11px;cursor:zoom-in;text-align:left;line-height:0;
+}
+.struct img{display:block;width:100%;height:auto;max-height:196px;object-fit:contain}
+.struct .stsrc{
+  display:block;margin-top:7px;font-family:var(--mono);font-size:8.5px;line-height:1.4;
+  color:#8a8f93;letter-spacing:.01em;
+}
+.struct:active{opacity:.94}
+
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:11px}
+.m{min-width:0}
+.m .k{display:flex;align-items:baseline;gap:3px;font-family:var(--mono);font-size:9.5px;letter-spacing:.03em;color:var(--ink-3)}
+.m .v{display:block;font-family:var(--mono);font-size:16px;font-weight:600;line-height:1.25;letter-spacing:-.02em;white-space:nowrap}
+.m .v.miss{color:var(--ink-3);font-weight:400}
+.m .v small{font-size:9.5px;font-weight:400;color:var(--ink-3);margin-left:2px;letter-spacing:0}
+.tg{
+  font-family:var(--mono);font-size:8px;line-height:1.5;padding:0 3px;border-radius:3px;
+  border:1px solid var(--line);color:var(--ink-3);vertical-align:1px;white-space:nowrap;
+}
+.track{height:3px;width:64px;max-width:100%;border-radius:2px;background:var(--line-2);margin-top:5px;overflow:hidden}
+.track i{display:block;height:100%;border-radius:2px;background:var(--accent)}
+.track i.wide{background:var(--ink-3)}
+
+.c-meta{margin-top:11px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.jrn{font-family:var(--mono);font-size:10.5px;color:var(--ink-2);white-space:nowrap}
+.jrn span{color:var(--ink-3)}
+.doi{font-family:var(--mono);font-size:10px;color:var(--accent);text-decoration:none;word-break:break-all}
+.doi:active{opacity:.6}
+.more{
+  margin-left:auto;border:1px solid var(--line);background:var(--surface-2);color:var(--ink-2);
+  border-radius:8px;padding:6px 10px;min-height:30px;font-size:11px;cursor:pointer;white-space:nowrap;
+}
+.mol.open .more{background:var(--accent-soft);border-color:var(--accent-line);color:var(--accent)}
+.caret{display:inline-block;transition:transform .15s;font-size:9px;margin-left:2px}
+.mol.open .caret{transform:rotate(180deg)}
+.badge.warn{background:var(--tan-soft);border-color:var(--tan-line);color:var(--tan)}
+.badge.need{background:var(--tan-soft);border-color:var(--tan-line);color:var(--tan);font-weight:600}
+.badge.lay{background:var(--red-soft);border-color:var(--red-line);color:var(--red)}
+.badge.excl{background:var(--red-soft);border-color:var(--red-line);color:var(--red)}
+.badge.sub{background:var(--surface-2);border-color:var(--line);color:var(--ink-2)}
+.structinfo{margin:0 0 8px;font-size:10.8px;line-height:1.5;color:var(--ink-2)}
+.structinfo b{color:var(--ink);font-weight:600;margin-right:5px}
+
+.c-detail{margin-top:12px;padding-top:11px;border-top:1px solid var(--line)}
+.ptitle{margin:0 0 2px;font-size:11px;color:var(--ink-3);line-height:1.4}
+.bandnote{margin:0 0 8px;font-size:10.8px;line-height:1.5;color:var(--ink-2)}
+.bandnote b{color:var(--band,var(--ink-2));font-weight:600}
+.smil{margin:0 0 9px;font-size:10.5px;line-height:1.55;color:var(--ink-2)}
+.smil b{font-family:var(--mono);font-size:9px;letter-spacing:.06em;color:var(--ink-3);font-weight:600;margin-right:4px}
+.smil code{font-family:var(--mono);font-size:10px;color:var(--ink-2);word-break:break-all}
+.smil .fm{font-family:var(--mono);font-size:9.5px;color:var(--ink-3);margin-left:5px}
+.smil.fm2{margin-top:-5px;font-family:var(--mono);font-size:10px;color:var(--ink-2)}
+.smil.fm2 b{margin-right:6px}
+.smil.nomol{color:var(--ink-3)}
+.smil.nomol b{color:var(--ink-3)}
+.row{padding:9px 0;border-top:1px solid var(--line-2)}
+.row:first-of-type{border-top:0;padding-top:2px}
+.rhead{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.st{
+  font-family:var(--mono);font-size:9px;line-height:1.6;padding:0 5px;border-radius:4px;
+  border:1px solid var(--line);color:var(--ink-3);flex:0 0 auto;
+}
+.st.device{border-color:var(--accent-line);background:var(--accent-soft);color:var(--accent)}
+.devtype{
+  font-family:var(--mono);font-size:9px;line-height:1.6;padding:0 5px;border-radius:4px;flex:0 0 auto;
+  border:1px solid var(--line);background:var(--surface-2);color:var(--ink-2);
+}
+.devtype.sens{border-color:var(--sens-line);background:var(--sens-soft);color:var(--sens)}
+.devtype.tan{border-color:var(--tan-line);background:var(--tan-soft);color:var(--tan);font-weight:600}
+.devtype.unk{border-style:dashed;color:var(--ink-3);background:transparent}
+.cond{font-size:11.5px;color:var(--ink-2);line-height:1.4;min-width:0}
+.dnote{
+  margin:6px 0 0;padding-left:8px;border-left:2px solid var(--line);
+  font-size:10.8px;line-height:1.55;color:var(--ink-2);word-break:break-word;
+}
+.dnote b{
+  display:inline-block;margin-right:4px;font-family:var(--mono);font-size:8.5px;font-weight:400;
+  letter-spacing:.05em;color:var(--ink-3);vertical-align:1px;
+}
+.rvals{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;margin-top:6px}
+.rv{min-width:0}
+.rv .k{display:block;font-family:var(--mono);font-size:8px;letter-spacing:.04em;color:var(--ink-3)}
+.rv .v{font-family:var(--mono);font-size:12px;letter-spacing:-.02em;white-space:nowrap}
+.rv .v.miss{color:var(--ink-3)}
+.note{margin:6px 0 0;font-size:10.8px;line-height:1.55;color:var(--ink-2);word-break:break-word}
+.rfoot{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}
+.src,.flag{
+  font-family:var(--mono);font-size:8.5px;line-height:1.6;padding:0 4px;border-radius:3px;
+  background:var(--surface-2);color:var(--ink-3);
+}
+.flag{background:transparent;border:1px solid var(--line-2)}
+
+.memo{margin-top:12px;background:var(--surface-2);border:1px solid var(--line-2);border-radius:11px;padding:8px 10px 6px}
+.memo-h{display:flex;justify-content:space-between;align-items:baseline;font-family:var(--mono);font-size:9px;letter-spacing:.07em;color:var(--ink-3);text-transform:uppercase}
+.saved{color:var(--accent);letter-spacing:0;text-transform:none;font-size:9.5px;opacity:0;transition:opacity .2s}
+.saved.show{opacity:1}
+.memo textarea{
+  width:100%;border:0;background:transparent;color:var(--ink);outline:none;
+  font-family:var(--sans);font-size:13px;line-height:1.5;resize:vertical;
+  min-height:52px;margin-top:5px;padding:0;
+}
+.memo textarea::placeholder{color:var(--ink-3)}
+
+.empty{
+  padding:26px 16px;text-align:center;border:1px dashed var(--line);border-radius:14px;
+  color:var(--ink-3);font-size:12.5px;line-height:1.6;
+}
+.morebtn{
+  display:block;width:100%;margin:2px 0 4px;padding:12px 14px;
+  border:1px solid var(--line);border-radius:12px;background:var(--surface);
+  font-family:var(--mono);font-size:11.5px;color:var(--ink-2);cursor:pointer;
+}
+.morebtn:active{background:var(--surface-2)}
+
+/* ── request panel ──────────────────────── */
+.panel{margin-top:18px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px}
+.panel h2{margin:0 0 3px;font-size:13.5px;letter-spacing:-.01em}
+.panel p{margin:0 0 10px;font-size:12px;color:var(--ink-2);line-height:1.5}
+.field{display:flex;flex-direction:column;gap:8px}
+@media (min-width:620px){ .field{flex-direction:row;flex-wrap:wrap} #doi{flex:1 1 190px} }
+#doi{
+  flex:0 0 auto;height:42px;min-width:0;background:var(--surface-2);border:1px solid var(--line);
+  border-radius:9px;padding:9px 11px;font-family:var(--mono);font-size:12px;color:var(--ink);
+}
+#doi::placeholder{color:var(--ink-3);font-family:var(--sans)}
+.btn{
+  flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:5px;
+  background:var(--ink);color:var(--bg);border-radius:9px;padding:9px 13px;
+  font-size:12.5px;font-weight:600;text-decoration:none;white-space:nowrap;
+} 
+.btn:active{opacity:.85}
+.panel .fine{margin:9px 0 0;font-size:11px;color:var(--ink-3)}
+
+footer.notes{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-size:10.5px;color:var(--ink-3);line-height:1.6}
+footer.notes b{color:var(--ink-2);font-weight:600}
+footer.notes ul{margin:6px 0 0;padding-left:15px}
+footer.notes li{margin:2px 0}
+
+/* ── 구조 확대 보기 ─────────────────────── */
+.zoom{
+  position:fixed;inset:0;z-index:90;background:rgba(10,12,11,.95);
+  display:flex;align-items:center;justify-content:center;cursor:zoom-out;
+  padding:16px 12px calc(16px + env(safe-area-inset-bottom));
+}
+.zoom figure{
+  margin:0;width:100%;max-width:980px;background:#fff;border-radius:14px;
+  padding:14px 14px 10px;box-shadow:0 18px 50px rgba(0,0,0,.45);
+}
+.zoom img{display:block;width:100%;height:auto;max-height:calc(100vh - 150px);max-height:calc(100dvh - 150px);object-fit:contain}
+.zoom figcaption{margin-top:8px;font-family:var(--mono);font-size:10px;color:#6b7073;text-align:center;line-height:1.45}
+.zoom .x{
+  position:absolute;top:calc(10px + env(safe-area-inset-top));right:12px;
+  width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.35);
+  background:rgba(255,255,255,.12);color:#fff;font-size:15px;line-height:1;cursor:pointer;
+}
+body.zooming{overflow:hidden}
+
+/* ── wide ───────────────────────────────── */
+@media (min-width:620px){
+  .stats{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .stat.span{grid-column:auto}
+  .stat.lt{display:block}
+  h1{font-size:26px}
+  .bar-row{gap:10px}
+  .bands{max-width:430px}
+}
+@media (min-width:860px){
+  .wrap{padding-left:22px;padding-right:22px}
+  .hero{padding-top:26px}
+  h1{font-size:28px}
+  .mol{
+    display:grid;
+    grid-template-columns:minmax(0,1.45fr) 320px minmax(0,1fr);
+    grid-template-areas:"head metrics meta" "detail detail detail";
+    column-gap:22px;row-gap:2px;
+    padding:15px 18px 14px;
+  }
+  .c-head{grid-area:head}
+  .metrics{grid-area:metrics;margin-top:0;align-self:start;padding-top:2px}
+  .c-meta{grid-area:meta;margin-top:0;align-self:start;flex-direction:column;align-items:flex-start;gap:5px}
+  .more{margin-left:0;margin-top:4px}
+  .c-detail{grid-area:detail}
+  .rvals{grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+  .struct img{max-height:168px}
+  .struct{margin-top:12px;max-width:420px}
+}
+@media (hover:hover){ .mol:hover{box-shadow:0 2px 8px rgba(23,24,26,.06)} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="hero-row">
+      <div class="hero-txt">
+        <div class="eyebrow">RGB MR-TADF · literature scrapbook</div>
+        <h1>논문 · 분자 스펙 스크랩북</h1>
+        <p class="sub">공개논문 · 화합물 · 측정 행 — 원문 대조값과 자동 추출값을 구분해 표시</p>
+      </div>
+      <button class="iconbtn" id="themeBtn" aria-label="테마 전환 (자동/라이트/다크)" title="테마: 자동">◐</button>
+    </div>
+    <div class="stats" id="stats"></div>
+  </header>
+
+  <nav class="bar" aria-label="색역 필터와 정렬">
+    <div class="bar-row">
+      <div class="searchwrap">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M16.5 16.5 21 21"></path></svg>
+        <input id="q" type="text" inputmode="search" autocomplete="off" placeholder="골격 · 치환기 · 저널 · 화합물 검색">
+      </div>
+      <label class="sortwrap"><span>정렬</span>
+        <select id="sort" aria-label="정렬 기준">
+          <option value="fwhm">FWHM</option>
+          <option value="lt95">수명 LT95</option>
+          <option value="eqe">EQE</option>
+          <option value="em">λEL</option>
+          <option value="year">연도</option>
+          <option value="pubym">출판 년월</option>
+          <option value="name">이름</option>
+        </select>
+      </label>
+      <button class="dirbtn" id="dirBtn" type="button" aria-label="정렬 방향: 오름차순" title="오름차순 (누르면 내림차순)">▲</button>
+    </div>
+    <div class="bands" id="bands" role="group" aria-label="색역 필터"></div>
+  </nav>
+
+  <div class="listhead">
+    <div class="lrow">
+      <span id="count"></span>
+      <div class="chips">
+        <button class="chip" data-f="fwhm" aria-pressed="false">FWHM ≤ 30 nm</button>
+        <button class="chip" data-f="tandem" aria-pressed="false">탠덤 소자</button>
+        <button class="chip" data-f="struct" aria-pressed="false">2D 구조 있음</button>
+        <button class="chip" data-f="icz" aria-pressed="false">ICz 전체</button>
+        <button class="chip" data-f="icz1n" aria-pressed="false">ICz-1N(jk)</button>
+        <button class="chip" data-f="icz2n" aria-pressed="false">ICz-2N</button>
+        <button class="chip" data-f="cz" aria-pressed="false">카바졸</button>
+        <button class="chip" data-f="dbf" aria-pressed="false">DBF</button>
+        <button class="chip" data-f="dbt" aria-pressed="false">DBT</button>
+        <button class="chip" data-f="unverified" aria-pressed="false">⚠️ 확인 필요</button>
+        <button class="chip" data-f="layout" aria-pressed="false">도면 겹침</button>
+        <button class="chip" data-f="excluded" aria-pressed="false">🚫 대상 밖</button>
+        <button class="chip" data-f="fav" aria-pressed="false">★ 즐겨찾기</button>
+      </div>
+    </div>
+    <span class="legendline">– = 원문 미기재 · 태그 = 측정 조건 · 정렬에서 –는 항상 맨 뒤</span>
+  </div>
+
+  <main id="list" aria-live="polite"></main>
+
+  <section class="panel">
+    <h2>새 논문 넣기</h2>
+    <p>DOI·논문 제목·또는 Gemini/GPT가 모아온 JSON 배열을 보내면, 원문 대조와 스키마 검사를 거쳐 이 스크랩북에 병합해.</p>
+    <div class="field">
+      <input id="doi" type="text" autocomplete="off" placeholder="예: 10.1002/adma.73518 또는 논문 제목">
+      <a class="btn" href="prompt:스펙 스크랩북에 새 MR-TADF 논문을 넣어줘. 적어둔 DOI로 원문 대조해 FWHM·EQE·λEL·LT95와 소자 유형·각주를 채우고 JSON으로 병합해줘.">분석 요청</a>
+    </div>
+    <p class="fine">보낸 뒤 이 화면에 바로 뜨지는 않아. 병합이 끝나면 다음에 열 때 반영돼 있어. 대량 JSON은 스키마 v2 형식(분자 배열)으로 보내면 내가 병합해.</p>
+  </section>
+
+  <footer class="notes">
+    <b>데이터 출처</b> — ① 2026-12-03 <b>원문 대조 8종</b>(논문 5편·측정 24행, 표·본문·초록 직접 확인)과 ② 같은 날 자동 OA 추출 파이프라인이 <b>S티어 OA 논문</b>에서 뽑아낸 <b>자동 추출</b>분을 함께 담았습니다. 사내 자료·추정값은 넣지 않았고, 원문에 없는 값은 <b>–</b>입니다.
+    <ul>
+      <li><b>자동 추출</b> — 각 행 끝 배지로 구분합니다: <b>표 대조</b>·<b>본문 대조</b>(사람이 원문을 확인한 8종) · <b>자동 추출</b>(전문에서 기계가 뽑은 값, 원문 표 대조 전) · <b>초록만</b>(초록에 적힌 값). 자동 추출분은 화합물 귀속·수치를 원문으로 한 번 확인하고 쓰는 걸 권합니다.</li>
+      <li><b>색역</b> — 대표 발광파장(EL λmax 우선, EL이 없으면 용액·필름 PL)으로 나눕니다. Blue ≤ 490 nm · Green 491~570 nm · Red ≥ 571 nm. 파장이 원문에 없으면 원문 서술 기반으로 표기하고 <b>λ 확인 필요</b>라고 적었습니다.</li>
+      <li><b>정렬</b> — 지금 걸린 색역·검색·필터 결과 안에서 FWHM · 수명(LT95) · EQE · λEL · 연도 · 출판 년월을 ▲/▼로 즉시 정렬합니다. 값이 <b>–</b>인 항목은 방향과 상관없이 항상 맨 뒤로 갑니다. 수명 정렬은 LT95 기준이라, LT90만 있는 카드는 뒤로 밀립니다.</li>
+      <li><b>소자 각주</b> — 측정 행마다 소자 유형 배지를 붙였습니다: <b>단순 소자</b>(감응제 없는 단일 호스트 도핑) · <b>PSF</b>(인광 감응) · <b>TSF</b>(TADF 감응) · <b>하이퍼형광</b> · <b>미기재(사내/원문 확인 필요)</b>. 초록·본문에서 확인된 범위만 적었고, 확인되지 않은 유형은 지어내지 않았습니다.</li>
+      <li><b>분자량(MW) · 출판 년월(2026-12-15 추가)</b> — 분자량은 <b>SMILES → RDKit MolWt</b>(소수 2자리)로 계산했고, SMILES가 없는 화합물은 워크스페이스의 <b>mol 2D 파일</b>에서 같은 방식으로, 그것도 없으면 <b>분자식 합산</b>으로 채웠습니다. 계산 출처는 카드를 펼치면 <b>분자량</b> 줄 옆에 적혀 있습니다: <b>SMILES 계산</b> · <b>mol 파일 계산</b> · <b>mol 파일 계산(이름만 일치)</b>(† 표시 — 같은 이름의 다른 논문 mol이라 DOI 대조 전) · <b>분자식 합산</b>. 출판 년월은 <b>Crossref</b>(없으면 OpenAlex)의 <b>가장 이른 출판일</b> 기준 <b>YYYY-MM</b>이고, 월 정보가 없는 5편만 <b>YYYY</b>입니다. 연도 칸이 비어 있던 논문은 이 값으로 채웠습니다.</li>
+      <li>2D 구조·SMILES·분자식은 <b>2026-12-10 최종본</b>(논문 182편·구조 372종: 그림 대조 완료 365종 · <b>⚠️ 확인 필요 7종</b> · 카보닐/포스핀옥사이드 <b>🚫 대상 밖 3종</b>)으로 교체 반영했습니다. 부분구조 필터(indolocarbazole 1N/2N · 카바졸 · DBF · DBT)로 바로 추릴 수 있습니다.</li>
+      <li><b>구조 최신 상태(2026-12-15)</b> — 515팩·157팩·재점검팩에 이어 <b>검증팩 38종</b>을 더했습니다. 도판 대조로 구조를 <b>교체 2종</b>(BON-D2·helicene-BN), 분자식일치·미검증 → <b>검증 승격 34종</b>, 카드가 없던 <b>신규 3종</b>(B2NG·PXZBNO·PTZBNO)입니다. 전체 숫자는 화면 상단 집계를 보세요. <b>구조 확인 필요</b> 배지는 논문 도판 대조 전, <b>도면 겹침</b> 배지는 mol 2D 좌표에서 원자·결합선이 겹친 경우입니다(좌표는 손대지 않았습니다).</li>
+      <li><b>2026-12-15 모닝팩 반영</b> — ChemRxiv 2편(도너 컨포메이션 · 액정 호스트 TDM 배향)에서 <b>신규 3종</b>(3DBZ-Ph-DiKTa · 3HMAT-DiKTa · dDTADiKTa, 비붕소 카보닐 DiKTa 계열)과 기등재 <b>tCzBN</b>의 새 논문 물성 7행, <b>3TPA-DiKTa</b> 재측정 참조 2행을 더했습니다. 권혁 교수님 BODIPY 논문(Chem. Eng. J. 185275)의 2종(DTBDM-BDP · 4-BSFDM-BDP)은 <b>MR-TADF가 아니라 🚫 대상 밖</b>으로 분리 수록했습니다(최고 기록·통계 제외, <b>🚫 대상 밖</b> 필터로 확인). 구조는 mol 2D 좌표 그대로 그리고 분자식·InChIKey를 다시 확인했습니다.</li>
+      <li>태그: <b>EL</b> 소자 전계발광 · <b>PL</b> 용액 광발광 · <b>필름</b> 고체 박막. 카드의 대표값은 소자(EL)를 우선하고, 소자값이 없으면 용액·필름 값에 태그를 달아 보여줍니다.</li>
+      <li>같은 화합물도 측정 조건마다 값이 달라서, 비교할 때는 태그와 상세 행의 조건·소자 각주를 함께 보세요. 목록은 60장씩 그려지고, 아래 <b>더 보기</b>로 이어집니다.</li>
+    </ul>
+  </footer>
+</div>
+
+<div class="zoom" id="zoom" hidden role="dialog" aria-modal="true" aria-label="분자 구조 확대">
+  <figure>
+    <img id="zoomImg" alt="">
+    <figcaption id="zoomCap"></figcaption>
+  </figure>
+  <button class="x" id="zoomClose" aria-label="닫기">✕</button>
+</div>
+
+<script src="data_img1.js"></script>
+<script src="data_img2.js"></script>
+<script src="data_img3.js"></script>
+<script src="data_img4.js"></script>
+<script src="data_svg1.js"></script>
+<script src="data_svg2.js"></script>
+<script src="data_svg3.js"></script>
+<script src="data_svg4.js"></script>
+<script src="data_svg5.js"></script>
+<script src="data_svg6.js"></script>
+<script src="data_svg7.js"></script>
+<script src="data_svg8.js"></script>
+<script src="data_svg9.js"></script>
+<script src="data_svg10.js"></script>
+<script src="data_svg11.js"></script>
+<script src="data_svg12.js"></script>
+<script src="data_svg13.js"></script>
+<script src="data_svg14.js"></script>
+<script src="data_svg15.js"></script>
+<script src="data_svg16.js"></script>
+<script src="data_svg17.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

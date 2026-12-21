@@ -44,6 +44,14 @@ function fmt(v) {
   return String(+n.toFixed(2));
 }
 
+/* CIE 좌표: 소수 셋째 자리까지 그대로 (0.14 -> "0.14", 0.124 -> "0.124") */
+function cieFmt(v) {
+  if (v == null) return '–';
+  const n = Number(v);
+  if (!isFinite(n)) return '–';
+  return String(Math.round(n * 1000) / 1000);
+}
+
 /* 탠덤 소자(직렬 2유닛 등) — 소자 구성 표시. 없는 행은 단일 소자로 본다. */
 function isTandem(r) {
   return !!(r && r.is_tandem === true);
@@ -196,6 +204,15 @@ function rowHtml(r) {
   const ttag = isTandem(r) ? `<span class="devtype tan">${KO_TANDEM} 소자</span>` : '';
   const dnote = r.device_note
     ? `<p class="dnote"><b>소자 각주</b>${esc(r.device_note)}</p>` : '';
+  const cxx = (r.cie_x != null) ? r.cie_x : null;
+  const cyy = (r.cie_y != null) ? r.cie_y : null;
+  const ciexy = (cxx != null && cyy != null) ? `(${cieFmt(cxx)}, ${cieFmt(cyy)})`
+    : (cyy != null ? `y = ${cieFmt(cyy)}` : `x = ${cieFmt(cxx)}`);
+  const cieline = (cxx != null || cyy != null)
+    ? `<p class="cieline"><b>CIE</b><span class="ciexy">${ciexy}</span>` +
+      (r.cie_system ? `<span class="ciesys">${esc(r.cie_system)}</span>` : '') +
+      (r.cie_basis ? `<span class="ciebasis">${esc(r.cie_basis)}</span>` : '') +
+      `</p>` : '';
   return `<div class="row">
     <div class="rhead"><span class="st ${r.state}">${KO_STATE[r.state] || r.state}</span>${dtag}${ttag}<span class="cond">${esc(r.cond)}</span></div>
     ${dnote}
@@ -203,6 +220,7 @@ function rowHtml(r) {
       ${v('λabs', r.abs, 'nm')}${v('λem', r.em, 'nm')}${v('FWHM', r.fwhm, 'nm')}
       ${v('EQE', r.eqe, '%')}${v('LT95', r.lt95, 'h')}${v('LT90', r.lt90, 'h')}
     </div>
+    ${cieline}
     <p class="note">${esc(r.note)}</p>
     <div class="rfoot"><span class="src">${esc(r.src)}</span><span class="flag">${KO_FLAG[r.flag] || esc(r.flag)}</span></div>
   </div>`;
@@ -404,7 +422,9 @@ function start() {
     ].join(' ');
     hay[m.id] = [m.name, m.skel, m.sub, m.role, m.emission_band, m.smiles, m.formula, subTxt, p.title, p.journal, p.year, p.pub_ym, m.doi, m.mw]
       .concat(m.rows.map(r => [r.cond, r.src, r.note, r.device_type, r.device_note,
-        isTandem(r) ? '탠덤 tandem stack' : ''].join(' ')))
+        isTandem(r) ? '탠덤 tandem stack' : '',
+        (r.cie_x != null || r.cie_y != null) ? ('cie ' + (r.cie_x != null ? r.cie_x : '') + ' ' +
+          (r.cie_y != null ? r.cie_y : '') + ' ' + (r.cie_system || '')) : ''].join(' ')))
       .join(' ').toLowerCase();
   });
 
